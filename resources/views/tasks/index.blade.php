@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css"> 
-    @vite('resources/css/app.css')
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
   </head>
   <body>
     <header>
@@ -22,8 +22,8 @@
             <label>
               <input
                 class="text-input-form"
-                placeholder="お散歩にいく..." 
-                type="text" name="task_name" 
+                placeholder="お散歩にいく..."
+                type="text" name="task_name"
                 value="{{ old('task_name') }}"/>
               @error('task_name')
               <div>
@@ -58,7 +58,7 @@
               <th scope="col">
                 目標日
               </th>
-              <th scope="col">
+              <th scope="col" class="th-task">
                 タスク
               </th>
               <th scope="col">
@@ -83,7 +83,7 @@
                       {{ $item->flag ? '✅' : '⬜' }}
                     </button>
                   </form>
-                </div>    
+                </div>
               </td>
               <td>
                 <div class="deadline">
@@ -109,7 +109,7 @@
                   </a>
                   <form
                     onsubmit="return deleteTask(@js($item->task));"
-                    action="/tasks/{{ $item->id }}" 
+                    action="/tasks/{{ $item->id }}"
                     method="post"
                     role="menuitem"
                     tabindex="-1"
